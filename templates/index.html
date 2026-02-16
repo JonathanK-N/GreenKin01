@@ -28,26 +28,11 @@
     <!-- Loading Screen -->
     <div class="loading-screen" id="loadingScreen">
         <div class="loader">
-            <div class="loader-leaf">
-                <i class="fas fa-leaf"></i>
+            <div class="loader-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="KinGreen Logo">
             </div>
             <div class="loader-ring"></div>
-            <p class="loader-text">Green<strong>Kin</strong></p>
-        </div>
-    </div>
-
-    <!-- PWA Install Banner -->
-    <div class="pwa-install-banner" id="pwaInstallBanner">
-        <div class="pwa-banner-content">
-            <div class="pwa-banner-icon">
-                <i class="fas fa-leaf"></i>
-            </div>
-            <div class="pwa-banner-text">
-                <strong>Installer GreenKin</strong>
-                <span>Accédez rapidement à l'app</span>
-            </div>
-            <button class="pwa-install-btn" id="pwaInstallBtn">Installer</button>
-            <button class="pwa-dismiss-btn" id="pwaDismissBtn"><i class="fas fa-times"></i></button>
+            <p class="loader-text">Kin<strong>Green</strong></p>
         </div>
     </div>
 
@@ -55,10 +40,7 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="nav-logo">
-                <div class="logo-leaf">
-                    <i class="fas fa-leaf"></i>
-                </div>
-                <span>Green<strong>Kin</strong></span>
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="KinGreen" class="nav-logo-img">
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="#about" class="nav-link">Qui sommes-nous</a>
@@ -787,8 +769,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <div class="logo-leaf small"><i class="fas fa-leaf"></i></div>
-                    <span>Green<strong>Kin</strong> Team</span>
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="KinGreen" class="footer-logo-img">
                 </div>
                 <p class="footer-tagline">#HabitonsDignementLaTerre 🌍</p>
                 <p class="footer-copy">&copy; 2026 GreenKin Team — Association d'intérêt général — RDC</p>

@@ -125,19 +125,18 @@ img {
     position: relative;
 }
 
-.loader-leaf {
-    width: 60px;
-    height: 60px;
-    background: var(--green-primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-size: 1.6rem;
+.loader-logo {
+    width: 80px;
+    height: 80px;
     animation: loaderPulse 1.4s ease-in-out infinite;
     position: relative;
     z-index: 2;
+}
+
+.loader-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .loader-ring {
@@ -169,128 +168,24 @@ img {
 }
 
 /* ============================================
-   5. PWA Install Banner
+   5. Logo Images
    ============================================ */
-.pwa-install-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9998;
-    padding: 16px 24px;
-    background: rgba(13, 51, 32, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(46, 204, 113, 0.2);
-    transform: translateY(0);
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    animation: slideUp 0.5s ease forwards;
-}
-
-.pwa-install-banner.hidden {
-    transform: translateY(100%);
-}
-
-.pwa-banner-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.pwa-banner-icon {
-    width: 44px;
-    height: 44px;
-    background: var(--green-primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-size: 1.2rem;
-    flex-shrink: 0;
-}
-
-.pwa-banner-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    color: var(--white);
-}
-
-.pwa-banner-text strong {
-    font-size: 0.95rem;
-    font-weight: 700;
-}
-
-.pwa-banner-text span {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.pwa-install-btn {
-    padding: 10px 24px;
-    background: var(--green-primary);
-    color: var(--white);
-    border: none;
-    border-radius: var(--radius-xl);
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
+.nav-logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
     transition: var(--transition);
-    flex-shrink: 0;
 }
 
-.pwa-install-btn:hover {
-    background: var(--green-accent);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
-}
-
-.pwa-dismiss-btn {
-    width: 36px;
-    height: 36px;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-    flex-shrink: 0;
-}
-
-.pwa-dismiss-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--white);
-    border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* ============================================
-   6. Logo Leaf
-   ============================================ */
-.logo-leaf {
-    width: 40px;
+.navbar.scrolled .nav-logo-img {
     height: 40px;
-    background: var(--green-primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-size: 1.1rem;
-    flex-shrink: 0;
 }
 
-.logo-leaf.small {
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
+.footer-logo-img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
 /* ============================================

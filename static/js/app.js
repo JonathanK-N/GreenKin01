@@ -40,53 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------
-    // 3. PWA Install Prompt
-    // -------------------------------------------
-    // Captures the browser's install prompt event and exposes it
-    // through a custom banner so users can install the PWA.
-    let deferredPrompt = null;
-    const pwaInstallBanner = document.getElementById('pwaInstallBanner');
-    const pwaInstallBtn = document.getElementById('pwaInstallBtn');
-    const pwaDismissBtn = document.getElementById('pwaDismissBtn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-        // Prevent the default mini-infobar from appearing
-        e.preventDefault();
-        deferredPrompt = e;
-
-        // Show the custom install banner
-        if (pwaInstallBanner) {
-            pwaInstallBanner.classList.remove('hidden');
-        }
-    });
-
-    if (pwaInstallBtn) {
-        pwaInstallBtn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-
-            // Trigger the native install prompt
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log('[PWA] Install prompt outcome:', outcome);
-            deferredPrompt = null;
-
-            // Hide the banner regardless of choice
-            if (pwaInstallBanner) {
-                pwaInstallBanner.classList.add('hidden');
-            }
-        });
-    }
-
-    if (pwaDismissBtn) {
-        pwaDismissBtn.addEventListener('click', () => {
-            if (pwaInstallBanner) {
-                pwaInstallBanner.classList.add('hidden');
-            }
-        });
-    }
-
-    // -------------------------------------------
-    // 4. Navbar Scroll Effect
+    // 3. Navbar Scroll Effect
     // -------------------------------------------
     // Toggles a 'scrolled' class on the navbar when the user
     // scrolls past 50px, enabling a visual style change.
