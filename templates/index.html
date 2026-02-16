@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0d3320">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GreenKin">
+    <meta name="description" content="GreenKin — Accompagner les Congolais vers une dimension éco-responsable. Transformation des déchets plastiques en pavés et carburant en RDC.">
+    <meta name="keywords" content="GreenKin, écologie, RDC, Congo, recyclage, plastique, pavés, pyrolyse, environnement">
+
+    <title>GreenKin — Habitons dignement la terre</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/icon-32.png') }}">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="loader-leaf">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="loader-ring"></div>
+            <p class="loader-text">Green<strong>Kin</strong></p>
+        </div>
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div class="pwa-install-banner" id="pwaInstallBanner">
+        <div class="pwa-banner-content">
+            <div class="pwa-banner-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="pwa-banner-text">
+                <strong>Installer GreenKin</strong>
+                <span>Accédez rapidement à l'app</span>
+            </div>
+            <button class="pwa-install-btn" id="pwaInstallBtn">Installer</button>
+            <button class="pwa-dismiss-btn" id="pwaDismissBtn"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-leaf">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span>Green<strong>Kin</strong></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" class="nav-link">Qui sommes-nous</a>
+                <a href="#problem" class="nav-link">Le problème</a>
+                <a href="#why" class="nav-link">Pourquoi agir</a>
+                <a href="#projects" class="nav-link">Nos projets</a>
+                <a href="#actions" class="nav-link">Agir</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <img src="{{ url_for('static', filename='images/community-cleanup.jpg') }}" alt="Communauté GreenKin" class="hero-bg-img" loading="eager">
+        <div class="hero-particles" id="heroParticles"></div>
+
+        <!-- Floating shapes (Figma style) -->
+        <div class="figma-shapes">
+            <div class="shape shape-circle shape-1"></div>
+            <div class="shape shape-circle shape-2"></div>
+            <div class="shape shape-ring shape-3"></div>
+            <div class="shape shape-dot shape-4"></div>
+            <div class="shape shape-dot shape-5"></div>
+            <div class="shape shape-line shape-6"></div>
+            <div class="shape shape-cross shape-7"></div>
+        </div>
+
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge animate-in" data-delay="0">
+                    <i class="fas fa-seedling"></i> Association d'intérêt général — RDC
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line animate-in" data-delay="200">Habitons</span>
+                    <span class="title-line accent animate-in" data-delay="400">dignement</span>
+                    <span class="title-line animate-in" data-delay="600">la terre <span class="earth-emoji">🌍</span></span>
+                </h1>
+                <p class="hero-subtitle animate-in" data-delay="800">
+                    Accompagner les Congolais vers une dimension éco-responsable,
+                    dans le respect de l'environnement.
+                </p>
+                <div class="hero-cta animate-in" data-delay="1000">
+                    <a href="#projects" class="btn btn-primary btn-glow">
+                        <i class="fas fa-rocket"></i> Découvrir nos projets
+                    </a>
+                    <a href="#about" class="btn btn-outline btn-glass">
+                        <i class="fas fa-info-circle"></i> En savoir plus
+                    </a>
+                </div>
+                <div class="hero-stats animate-in" data-delay="1200">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="3000000">0</span>
+                        <span class="stat-label">tonnes de déchets/an</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="8000">0</span>
+                        <span class="stat-label">tonnes/jour</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="1000">0</span>
+                        <span class="stat-label">ans de dégradation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator animate-in" data-delay="1500">
+            <span>Défiler</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag scroll-reveal">Notre mission</span>
+                <h2 class="section-title scroll-reveal">Qui sommes-nous ?</h2>
+                <div class="title-underline scroll-reveal"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="about-lead scroll-reveal">
+                        La <strong>GreenKin Team</strong> est une association reconnue d'intérêt général
+                        créée dans le but d'accompagner les Congolais à prendre une dimension
+                        éco-responsable, dans le respect de l'environnement.
+                    </p>
+                    <p class="scroll-reveal">
+                        Nos principaux axes de travail visent la <strong>préservation de l'environnement</strong>
+                        et la <strong>gestion des déchets</strong>. Nous pensons que sensibiliser le public
+                        sur des actions simples est le meilleur moyen de faire prendre conscience que
+                        l'éco-responsabilité est à la portée de tous et que ses résultats sont visibles immédiatement.
+                    </p>
+                    <div class="about-mission scroll-reveal">
+                        <div class="mission-icon pulse-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3>Notre but</h3>
+                            <p>Rendre l'éco-responsabilité <strong>ludique</strong> et <strong>évidente</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="about-values scroll-reveal">
+                        <div class="value-chip">
+                            <i class="fas fa-heart"></i> Solidarité
+                        </div>
+                        <div class="value-chip">
+                            <i class="fas fa-handshake"></i> Engagement
+                        </div>
+                        <div class="value-chip">
+                            <i class="fas fa-lightbulb"></i> Innovation
+                        </div>
+                        <div class="value-chip">
+                            <i class="fas fa-globe-africa"></i> Impact local
+                        </div>
+                    </div>
+                    <div class="founder-card scroll-reveal">
+                        <div class="founder-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4>Jonathan KAKESA NAYABA</h4>
+                            <p>Fondateur — GreenKin Team</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual scroll-reveal">
+                    <div class="about-img-stack">
+                        <img src="{{ url_for('static', filename='images/plant-hands.jpg') }}" alt="Engagement écologique" class="about-img-main hover-lift" loading="lazy">
+                        <img src="{{ url_for('static', filename='images/volunteers-cleanup.jpg') }}" alt="Bénévoles" class="about-img-secondary hover-lift" loading="lazy">
+                        <div class="about-img-accent">
+                            <span class="accent-number counter" data-target="500">0</span>
+                            <span class="accent-text">Bénévoles engagés</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section problem" id="problem">
+        <div class="container">
+            <div class="section-header light">
+                <span class="section-tag scroll-reveal">Le constat</span>
+                <h2 class="section-title scroll-reveal">Une urgence environnementale</h2>
+                <div class="title-underline scroll-reveal"></div>
+            </div>
+            <div class="problem-cards">
+                <div class="problem-card scroll-reveal" data-direction="left">
+                    <div class="problem-card-img">
+                        <img src="{{ url_for('static', filename='images/plastic-pollution.jpg') }}" alt="Pollution plastique" loading="lazy">
+                    </div>
+                    <div class="problem-card-content">
+                        <div class="problem-icon-badge"><i class="fas fa-hourglass-half"></i></div>
+                        <h3>100 à 1000 ans</h3>
+                        <p>Temps de dégradation d'une bouteille en plastique dans la nature</p>
+                    </div>
+                </div>
+                <div class="problem-card scroll-reveal" data-direction="up">
+                    <div class="problem-card-img">
+                        <img src="{{ url_for('static', filename='images/plastic-bags.jpg') }}" alt="Sacs plastiques" loading="lazy">
+                    </div>
+                    <div class="problem-card-content">
+                        <div class="problem-icon-badge"><i class="fas fa-clock"></i></div>
+                        <h3>400 ans</h3>
+                        <p>Temps de dégradation d'un sac plastique dans la nature</p>
+                    </div>
+                </div>
+                <div class="problem-card scroll-reveal" data-direction="right">
+                    <div class="problem-card-img">
+                        <img src="{{ url_for('static', filename='images/waste-containers.jpg') }}" alt="Conteneurs déchets" loading="lazy">
+                    </div>
+                    <div class="problem-card-content">
+                        <div class="problem-icon-badge"><i class="fas fa-weight-hanging"></i></div>
+                        <h3>3 millions de tonnes</h3>
+                        <p>Déchets plastiques produits en RDC chaque année — plus de 8 000 tonnes par jour</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-banner scroll-reveal">
+                <img src="{{ url_for('static', filename='images/landfill.jpg') }}" alt="Décharge plastique" loading="lazy">
+                <div class="problem-banner-overlay">
+                    <p>
+                        Les bouteilles en plastique, les bouchons, les emballages alimentaires,
+                        les sacs plastiques, les couvercles, les pailles… sont des produits
+                        couramment utilisés en RDC.
+                    </p>
+                </div>
+            </div>
+
+            <div class="problem-detail">
+                <div class="problem-visual scroll-reveal">
+                    <img src="{{ url_for('static', filename='images/trash-collection.jpg') }}" alt="Collecte déchets" class="problem-detail-img hover-lift" loading="lazy">
+                </div>
+                <div class="problem-text">
+                    <p class="scroll-reveal">
+                        Beaucoup d'utilisateurs quotidiens ne
+                        réfléchissent même pas à l'endroit où ces déchets pourraient finir.
+                    </p>
+                    <p class="scroll-reveal">
+                        Ces déchets s'accumulent, au mieux dans nos poubelles et au pire
+                        recouvrent et défigurent : <strong>sols, trottoirs, fossés, rues, forêts,
+                        plages, fleuves…</strong>
+                    </p>
+                    <blockquote class="highlight-quote scroll-reveal">
+                        <i class="fas fa-quote-left"></i>
+                        La collecte des déchets plastiques est la première étape du traitement :
+                        réduction, recyclage et réutilisation. Il est temps de mettre en place
+                        des actions de correction.
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="section why" id="why">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag scroll-reveal">Comprendre</span>
+                <h2 class="section-title scroll-reveal">Pourquoi devenir éco-responsable ?</h2>
+                <div class="title-underline scroll-reveal"></div>
+            </div>
+            <div class="why-content">
+                <div class="why-image scroll-reveal">
+                    <img src="{{ url_for('static', filename='images/hero-earth.jpg') }}" alt="Espoir écologique" class="hover-lift" loading="lazy">
+                </div>
+                <div class="why-text">
+                    <p class="scroll-reveal">
+                        Actuellement, l'écologie est devenue un sujet préoccupant pour de nombreux consommateurs.
+                        On subit quotidiennement les effets de la dégradation de l'environnement.
+                        <strong>Tout le monde peut agir pour faire la différence</strong> et apporter sa pierre
+                        à l'édifice d'une consommation raisonnée.
+                    </p>
+                    <p class="scroll-reveal">
+                        On se bat pour plusieurs causes et si pour une fois on se bat pour notre planète.
+                        L'écologie est une évidence à laquelle on doit se rendre.
+                    </p>
+                </div>
+            </div>
+            <div class="eco-definition scroll-reveal">
+                <div class="eco-card">
+                    <div class="eco-card-icon pulse-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Qu'est-ce qu'un consommateur éco-responsable ?</h3>
+                    <p>
+                        Un consommateur éco-responsable pratique des gestes dans le but de limiter
+                        son empreinte écologique et son impact sur l'environnement. C'est une démarche
+                        dont l'objectif est de préserver l'environnement. Une multitude de petits gestes
+                        quotidiens et une vraie conviction feront la différence — surtout si on s'y met ensemble.
+                    </p>
+                    <p>
+                        L'environnement n'est pas le seul bénéficiaire de cette démarche, nous jouissons tous de ses bienfaits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- Projects Section — ENRICHED -->
+    <!-- ====================================== -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-header light">
+                <span class="section-tag scroll-reveal">Innovation</span>
+                <h2 class="section-title scroll-reveal">Nos projets</h2>
+                <div class="title-underline scroll-reveal"></div>
+                <p class="section-subtitle scroll-reveal">Transformer les déchets en ressources : voici comment GreenKin agit concrètement</p>
+            </div>
+
+            <!-- ======================== -->
+            <!-- Project 1: Plastic to Pavers -->
+            <!-- ======================== -->
+            <div class="project-block scroll-reveal">
+                <div class="project-header">
+                    <span class="project-number">01</span>
+                    <div>
+                        <h3>Transformation des déchets plastiques en pavés</h3>
+                        <p class="project-tagline">Du déchet au matériau de construction durable</p>
+                    </div>
+                </div>
+
+                <div class="project-hero-img">
+                    <img src="{{ url_for('static', filename='images/recycling-sort.jpg') }}" alt="Recyclage plastique" loading="lazy">
+                    <div class="project-hero-overlay">
+                        <h4>Du déchet au matériau de construction</h4>
+                        <p>Les déchets plastiques sont transformés en pavés écologiques résistants et durables</p>
+                    </div>
+                </div>
+
+                <!-- Detailed description -->
+                <div class="project-description">
+                    <div class="project-desc-text">
+                        <p>
+                            Notre premier projet phare consiste à <strong>collecter les déchets plastiques</strong>
+                            qui polluent les rues, rivières et terrains vagues de la RDC, pour les transformer
+                            en <strong>pavés écologiques (dallettes)</strong>. Ce procédé innovant mélange le
+                            plastique fondu avec du sable pour créer un matériau de construction robuste,
+                            imperméable et abordable.
+                        </p>
+                    </div>
+                    <div class="project-desc-visual">
+                        <img src="{{ url_for('static', filename='images/plastic-waste.jpg') }}" alt="Déchets plastiques collectés" class="hover-lift" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Process steps with images -->
+                <div class="project-process">
+                    <h4 class="process-title scroll-reveal">
+                        <i class="fas fa-cogs"></i> Le processus de transformation
+                    </h4>
+                    <div class="process-steps">
+                        <div class="process-step scroll-reveal" data-step="1">
+                            <div class="step-img-wrapper">
+                                <img src="{{ url_for('static', filename='images/plastic-waste.jpg') }}" alt="Collecte" loading="lazy">
+                                <span class="step-number">1</span>
+                            </div>
+                            <h4>Collecte</h4>
+                            <p>Ramassage et regroupement des déchets plastiques (bouteilles, sacs, emballages)</p>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+                        <div class="process-step scroll-reveal" data-step="2">
+                            <div class="step-img-wrapper">
+                                <img src="{{ url_for('static', filename='images/recycling-sort.jpg') }}" alt="Tri" loading="lazy">
+                                <span class="step-number">2</span>
+                            </div>
+                            <h4>Tri & Nettoyage</h4>
+                            <p>Séparation par type de plastique, lavage et préparation pour la transformation</p>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+                        <div class="process-step scroll-reveal" data-step="3">
+                            <div class="step-img-wrapper">
+                                <img src="{{ url_for('static', filename='images/bottle-caps.jpg') }}" alt="Fonte" loading="lazy">
+                                <span class="step-number">3</span>
+                            </div>
+                            <h4>Fonte & Mélange</h4>
+                            <p>Fusion du plastique et mélange avec du sable pour créer un matériau résistant</p>
+                        </div>
+                        <div class="process-arrow"><i class="fas fa-chevron-right"></i></div>
+                        <div class="process-step scroll-reveal" data-step="4">
+                            <div class="step-img-wrapper">
+                                <img src="{{ url_for('static', filename='images/eco-home.jpg') }}" alt="Pavés" loading="lazy">
+                                <span class="step-number">4</span>
+                            </div>
+                            <h4>Pavés écologiques</h4>
+                            <p>Coulage dans des moules pour obtenir des pavés durables et résistants</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADVANTAGES SECTION — NEW -->
+                <div class="project-advantages">
+                    <h4 class="advantages-title scroll-reveal">
+                        <i class="fas fa-star"></i> Les avantages clés
+                    </h4>
+                    <div class="advantages-grid">
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #2ecc71;">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h5>Ultra-résistants</h5>
+                            <p>Les pavés plastiques supportent des charges lourdes et résistent aux chocs, surpassant le béton traditionnel en durabilité.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #3498db;">
+                                <i class="fas fa-tint-slash"></i>
+                            </div>
+                            <h5>Imperméables</h5>
+                            <p>Aucune absorption d'eau, ce qui empêche la détérioration par les pluies tropicales intenses de la RDC.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #e67e22;">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <h5>Économiques</h5>
+                            <p>Coût de production inférieur de 30 à 50% par rapport aux pavés classiques en ciment. Matière première gratuite (déchets).</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #27ae60;">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h5>Écologiques</h5>
+                            <p>Chaque m² de pavés élimine environ 10 kg de déchets plastiques de l'environnement. Double impact positif.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #9b59b6;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h5>Créateurs d'emplois</h5>
+                            <p>La collecte et la transformation créent des emplois locaux durables pour les jeunes et les femmes des communautés.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #1abc9c;">
+                                <i class="fas fa-feather-alt"></i>
+                            </div>
+                            <h5>Légers & flexibles</h5>
+                            <p>Plus légers que le béton, ils sont faciles à transporter et à poser. Idéals pour les routes, cours et trottoirs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-stats-bar scroll-reveal">
+                    <div class="project-stat"><i class="fas fa-recycle"></i><span>Résistants</span></div>
+                    <div class="project-stat"><i class="fas fa-tint-slash"></i><span>Imperméables</span></div>
+                    <div class="project-stat"><i class="fas fa-coins"></i><span>Économiques</span></div>
+                    <div class="project-stat"><i class="fas fa-leaf"></i><span>Écologiques</span></div>
+                </div>
+            </div>
+
+            <!-- ======================== -->
+            <!-- Project 2: Plastic to Fuel -->
+            <!-- ======================== -->
+            <div class="project-block scroll-reveal">
+                <div class="project-header">
+                    <span class="project-number">02</span>
+                    <div>
+                        <h3>Transformation des déchets plastiques en carburant</h3>
+                        <p class="project-tagline">L'énergie propre issue du recyclage</p>
+                    </div>
+                </div>
+
+                <div class="project-hero-img">
+                    <img src="{{ url_for('static', filename='images/plastic-pollution.jpg') }}" alt="Déchets plastiques" loading="lazy">
+                    <div class="project-hero-overlay">
+                        <h4>Du déchet à l'énergie</h4>
+                        <p>Par pyrolyse, les plastiques sont convertis en Diesel, Essence et Gaz Méthane</p>
+                    </div>
+                </div>
+
+                <!-- Detailed description -->
+                <div class="project-description">
+                    <div class="project-desc-text">
+                        <p>
+                            Notre second projet utilise la <strong>pyrolyse</strong>, un procédé de décomposition
+                            thermique des plastiques en absence d'oxygène, à des températures entre 300°C et 900°C.
+                            Les vapeurs produites sont distillées pour obtenir du <strong>diesel</strong>,
+                            de l'<strong>essence</strong> et du <strong>gaz méthane</strong> — transformant un
+                            déchet polluant en ressource énergétique précieuse pour la RDC.
+                        </p>
+                    </div>
+                    <div class="project-desc-visual">
+                        <img src="{{ url_for('static', filename='images/waste-containers.jpg') }}" alt="Conteneurs déchets" class="hover-lift" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Pyrolysis process -->
+                <div class="pyrolysis-process scroll-reveal">
+                    <div class="pyro-input">
+                        <img src="{{ url_for('static', filename='images/waste-containers.jpg') }}" alt="Déchets" loading="lazy">
+                        <h4>Déchets plastiques</h4>
+                    </div>
+                    <div class="pyro-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="pyro-reactor">
+                        <div class="reactor-visual">
+                            <i class="fas fa-fire-alt"></i>
+                            <h4>PYROLYSE</h4>
+                            <span class="reactor-temp">300 — 900°C</span>
+                            <span class="reactor-desc">Décomposition thermique sans oxygène</span>
+                        </div>
+                    </div>
+                    <div class="pyro-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="pyro-outputs">
+                        <div class="pyro-output diesel">
+                            <i class="fas fa-gas-pump"></i>
+                            <div><h5>Diesel</h5><p>Carburant pour moteurs diesel et générateurs</p></div>
+                        </div>
+                        <div class="pyro-output essence">
+                            <i class="fas fa-oil-can"></i>
+                            <div><h5>Essence</h5><p>Carburant pour véhicules et machines</p></div>
+                        </div>
+                        <div class="pyro-output methane">
+                            <i class="fas fa-burn"></i>
+                            <div><h5>Gaz Méthane</h5><p>Source d'énergie combustible récupérée</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADVANTAGES SECTION — NEW -->
+                <div class="project-advantages">
+                    <h4 class="advantages-title scroll-reveal">
+                        <i class="fas fa-star"></i> Les avantages clés
+                    </h4>
+                    <div class="advantages-grid">
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #e74c3c;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h5>Énergie locale</h5>
+                            <p>Produit du carburant directement en RDC, réduisant la dépendance aux importations coûteuses de pétrole.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #2ecc71;">
+                                <i class="fas fa-trash-alt"></i>
+                            </div>
+                            <h5>Zéro déchet</h5>
+                            <p>100% du plastique est valorisé : carburant liquide, gaz récupéré, et résidu (noir de carbone) réutilisable.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #3498db;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5>Rentable</h5>
+                            <p>1 tonne de plastique peut produire jusqu'à 700 litres de carburant. Un retour sur investissement rapide.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #f39c12;">
+                                <i class="fas fa-smog"></i>
+                            </div>
+                            <h5>Moins de pollution</h5>
+                            <p>Évite l'incinération à l'air libre qui libère des dioxines cancérigènes. La pyrolyse est un procédé fermé et contrôlé.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #9b59b6;">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h5>Usage domestique</h5>
+                            <p>Le gaz méthane récupéré peut alimenter des cuisinières, remplaçant le charbon de bois et freinant la déforestation.</p>
+                        </div>
+                        <div class="advantage-card scroll-reveal">
+                            <div class="advantage-icon" style="--accent: #1abc9c;">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <h5>Scalable</h5>
+                            <p>Le procédé peut être déployé à petite ou grande échelle, des unités mobiles aux usines industrielles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-info-box scroll-reveal">
+                    <i class="fas fa-flask"></i>
+                    <p><strong>La pyrolyse</strong> est un procédé de décomposition thermique du plastique en absence d'oxygène.
+                    Les vapeurs produites sont ensuite distillées pour obtenir du diesel, de l'essence et du gaz méthane —
+                    transformant ainsi un déchet polluant en ressource énergétique précieuse.</p>
+                </div>
+            </div>
+
+            <!-- Impact: Before / After -->
+            <div class="impact-section">
+                <h3 class="impact-title scroll-reveal">L'impact de nos actions</h3>
+                <div class="impact-grid">
+                    <div class="impact-card scroll-reveal">
+                        <div class="impact-before-after">
+                            <div class="impact-side before">
+                                <img src="{{ url_for('static', filename='images/landfill.jpg') }}" alt="Avant" loading="lazy">
+                                <span class="impact-label">AVANT</span>
+                            </div>
+                            <div class="impact-divider"><i class="fas fa-arrow-right"></i></div>
+                            <div class="impact-side after">
+                                <img src="{{ url_for('static', filename='images/planting-tree.jpg') }}" alt="Après" loading="lazy">
+                                <span class="impact-label">APRÈS</span>
+                            </div>
+                        </div>
+                        <p class="impact-desc">Des décharges polluantes transformées en espaces verts et matériaux de construction</p>
+                    </div>
+                    <div class="impact-card scroll-reveal">
+                        <div class="impact-before-after">
+                            <div class="impact-side before">
+                                <img src="{{ url_for('static', filename='images/plastic-bags.jpg') }}" alt="Avant" loading="lazy">
+                                <span class="impact-label">AVANT</span>
+                            </div>
+                            <div class="impact-divider"><i class="fas fa-arrow-right"></i></div>
+                            <div class="impact-side after">
+                                <img src="{{ url_for('static', filename='images/eco-home.jpg') }}" alt="Après" loading="lazy">
+                                <span class="impact-label">APRÈS</span>
+                            </div>
+                        </div>
+                        <p class="impact-desc">Des sacs plastiques et déchets convertis en pavés et en énergie propre</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actions Section -->
+    <section class="section actions" id="actions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag scroll-reveal">S'engager</span>
+                <h2 class="section-title scroll-reveal">Comment devenir éco-responsable ?</h2>
+                <div class="title-underline scroll-reveal"></div>
+            </div>
+            <div class="actions-grid">
+                <div class="action-card scroll-reveal">
+                    <div class="action-card-img">
+                        <img src="{{ url_for('static', filename='images/eco-home.jpg') }}" alt="Mode de vie écologique" loading="lazy">
+                        <div class="action-card-icon"><i class="fas fa-home"></i></div>
+                    </div>
+                    <div class="action-card-body">
+                        <h3>À la maison</h3>
+                        <ul>
+                            <li>Buvez de l'eau filtrée ou bouillie au lieu des eaux en bouteille</li>
+                            <li>Réduisez votre consommation d'eau</li>
+                            <li>Utilisez des produits respectueux de l'environnement</li>
+                            <li>Éteignez les appareils non utilisés</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="action-card scroll-reveal">
+                    <div class="action-card-img">
+                        <img src="{{ url_for('static', filename='images/bicycle-eco.jpg') }}" alt="Vélo écologique" loading="lazy">
+                        <div class="action-card-icon"><i class="fas fa-bicycle"></i></div>
+                    </div>
+                    <div class="action-card-body">
+                        <h3>Déplacements</h3>
+                        <ul>
+                            <li>Privilégiez la marche et le vélo</li>
+                            <li>Utilisez les transports en commun</li>
+                            <li>Optez pour le covoiturage</li>
+                            <li>Préférez la visioconférence</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="action-card scroll-reveal">
+                    <div class="action-card-img">
+                        <img src="{{ url_for('static', filename='images/local-market.jpg') }}" alt="Marché local" loading="lazy">
+                        <div class="action-card-icon"><i class="fas fa-shopping-basket"></i></div>
+                    </div>
+                    <div class="action-card-body">
+                        <h3>Achats</h3>
+                        <ul>
+                            <li>Privilégiez l'achat local</li>
+                            <li>Achetez en vrac quand possible</li>
+                            <li>Réduisez les emballages plastiques</li>
+                            <li>N'achetez que le nécessaire</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="action-card scroll-reveal">
+                    <div class="action-card-img">
+                        <img src="{{ url_for('static', filename='images/recycling-sort.jpg') }}" alt="Tri des déchets" loading="lazy">
+                        <div class="action-card-icon"><i class="fas fa-recycle"></i></div>
+                    </div>
+                    <div class="action-card-body">
+                        <h3>Gestion des déchets</h3>
+                        <ul>
+                            <li>Évitez les produits jetables</li>
+                            <li>Utilisez des objets durables</li>
+                            <li>Gardez un sac de courses réutilisable</li>
+                            <li>Pratiquez le tri sélectif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="actions-cta scroll-reveal">
+                <blockquote>
+                    Un petit pas pour l'homme, mais un grand pas pour l'environnement.
+                    Si on s'y met tous dès maintenant, nous serons les premiers à bénéficier des résultats.
+                    <strong>Devenons éco-responsables pour un avenir en bonne santé.</strong>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header light">
+                <span class="section-tag scroll-reveal">Rejoignez-nous</span>
+                <h2 class="section-title scroll-reveal">Ensemble pour un avenir vert</h2>
+                <div class="title-underline scroll-reveal"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info scroll-reveal">
+                    <h3>Contactez GreenKin</h3>
+                    <p>Rejoignez le mouvement et participez à construire un Congo plus vert et plus propre.</p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>République Démocratique du Congo</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@greenkin.org</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-hashtag"></i>
+                            <span>#HabitonsDignementLaTerre</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper scroll-reveal">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="subject" required>
+                                <option value="">Comment pouvons-nous vous aider ?</option>
+                                <option value="volunteer">Devenir bénévole</option>
+                                <option value="partner">Devenir partenaire</option>
+                                <option value="donate">Faire un don</option>
+                                <option value="info">Demander des informations</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Votre message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full btn-glow">
+                            Envoyer le message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo-leaf small"><i class="fas fa-leaf"></i></div>
+                    <span>Green<strong>Kin</strong> Team</span>
+                </div>
+                <p class="footer-tagline">#HabitonsDignementLaTerre 🌍</p>
+                <p class="footer-copy">&copy; 2026 GreenKin Team — Association d'intérêt général — RDC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

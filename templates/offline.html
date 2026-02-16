@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenKin — Hors ligne</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Poppins',system-ui,sans-serif;background:#0d3320;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
+        .offline-icon{font-size:4rem;margin-bottom:24px;opacity:.6}
+        h1{font-size:2rem;margin-bottom:12px}
+        p{color:rgba(255,255,255,.7);margin-bottom:24px;max-width:400px}
+        .btn{display:inline-block;padding:12px 32px;background:#2ecc71;color:#fff;border:none;border-radius:30px;font-size:1rem;cursor:pointer;text-decoration:none}
+        .btn:hover{background:#27ae60}
+    </style>
+</head>
+<body>
+    <div>
+        <div class="offline-icon">🌿</div>
+        <h1>Vous êtes hors ligne</h1>
+        <p>Pas de connexion internet. Vérifiez votre réseau et réessayez.</p>
+        <a href="/" class="btn" onclick="window.location.reload();return false;">Réessayer</a>
+    </div>
+</body>
+</html>
